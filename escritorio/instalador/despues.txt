@@ -1,0 +1,11 @@
+﻿Instalación terminada.
+
+1. Abre «Sistema FST» (menú Inicio o escritorio).
+
+2. La primera vez te pregunta si esta computadora es el servidor del laboratorio o se conecta a otro:
+   - Servidor: llena la cuenta del administrador (la contraseña es temporal; el sistema te pide cambiarla al entrar). Tarda un par de minutos en preparar la base de datos.
+   - Cliente: escribe la dirección del servidor, por ejemplo http://PC-LAB:8088.
+
+3. Cerrar la ventana NO apaga el servidor: sigue trabajando en la bandeja (junto al reloj). Para detenerlo, clic derecho en el icono y Salir.
+
+Los datos (base de datos, videos, respaldos, registros y configuración) están en C:\ProgramData\FST. Desinstalar el programa no los borra.

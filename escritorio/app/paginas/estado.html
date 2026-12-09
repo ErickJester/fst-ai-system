@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Sistema FST</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<link rel="stylesheet" href="estilo.css"></head>
+<body><main>
+<div class="marca">Sistema FST <span id="version"></span></div>
+<div id="trabajando"><div class="giro"></div><h1 id="titulo">Iniciando el sistema</h1><p class="sub" id="mensaje">Esto tarda un momento.</p></div>
+<div id="falla" hidden>
+  <h1 style="color:var(--err)" id="tituloFalla">No se pudo iniciar</h1>
+  <pre id="detalle"></pre>
+  <div class="acciones"><button id="reintentar">Reintentar</button><button class="sec" id="registros">Abrir la carpeta de registros</button><button class="sec" id="cambiar" hidden>Cambiar de servidor</button></div>
+</div>
+</main>
+<script src="estado.js"></script>
+</body></html>

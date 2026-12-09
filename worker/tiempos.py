@@ -41,7 +41,15 @@ def modo_desarrollador():
 
 def _leer_cpu():
     """Modelo del procesador según /proc/cpuinfo (dentro de Docker Desktop es el de la máquina virtual de Docker,
-    que casi siempre es el del equipo). None si no hay /proc."""
+    que casi siempre es el del equipo). En Windows (la aplicación de escritorio, sin Docker) sale del registro.
+    None si no se puede saber."""
+    if os.name == "nt":
+        try:
+            import winreg
+            with winreg.OpenKey(winreg.HKEY_LOCAL_MACHINE, r"HARDWARE\DESCRIPTION\System\CentralProcessor\0") as k:
+                return winreg.QueryValueEx(k, "ProcessorNameString")[0].strip() or None
+        except (ImportError, OSError):
+            return None
     try:
         with open("/proc/cpuinfo", encoding="utf-8", errors="replace") as f:
             for linea in f:
@@ -53,7 +61,25 @@ def _leer_cpu():
 
 
 def _leer_memoria_gb():
-    """Memoria total que ve el contenedor (la de la máquina virtual de Docker), en GB con un decimal."""
+    """Memoria total que ve el contenedor (la de la máquina virtual de Docker), en GB con un decimal. En Windows (sin
+    Docker), la memoria física del equipo."""
+    if os.name == "nt":
+        try:
+            import ctypes
+
+            class Estado(ctypes.Structure):
+                _fields_ = [("longitud", ctypes.c_ulong), ("carga", ctypes.c_ulong),
+                            ("total_fisica", ctypes.c_ulonglong), ("libre_fisica", ctypes.c_ulonglong),
+                            ("total_paginacion", ctypes.c_ulonglong), ("libre_paginacion", ctypes.c_ulonglong),
+                            ("total_virtual", ctypes.c_ulonglong), ("libre_virtual", ctypes.c_ulonglong),
+                            ("libre_extendida", ctypes.c_ulonglong)]
+            estado = Estado()
+            estado.longitud = ctypes.sizeof(Estado)
+            if ctypes.windll.kernel32.GlobalMemoryStatusEx(ctypes.byref(estado)):
+                return round(estado.total_fisica / 1024 ** 3, 1)
+        except (AttributeError, OSError):
+            pass
+        return None
     try:
         with open("/proc/meminfo", encoding="utf-8") as f:
             for linea in f:

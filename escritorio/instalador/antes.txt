@@ -1,0 +1,11 @@
+﻿Sistema FST, aplicación de escritorio
+
+Antes de instalar necesitas:
+
+- Windows 10 u 11 de 64 bits.
+- 16 GB de RAM en la computadora que va a ser el servidor (un análisis de video usa hasta 3.5 GB).
+- Unos 6 GB de disco para el programa, más lo que ocupen los videos y los reportes que se vayan guardando.
+
+NO necesitas Docker ni navegador: el programa trae todo lo que usa y se abre en su propia ventana. No necesita internet.
+
+Esta instalación puede ser el servidor del laboratorio (guarda los datos y analiza los videos) o solo una computadora que se conecta a él. Eso se elige la primera vez que abras el programa.

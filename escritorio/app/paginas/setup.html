@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Sistema FST</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; img-src 'self' data:">
+<link rel="stylesheet" href="estilo.css"></head>
+<body><main>
+<div class="marca">Sistema FST</div>
+<h1>Bienvenido</h1>
+<p class="sub">Elige cómo se usa este programa en esta computadora.</p>
+
+<div id="eleccion" class="tarjeta">
+  <p><b>Esta PC es el servidor del laboratorio.</b><br>Guarda los datos y analiza los videos. Las demás computadoras se conectan a esta.</p>
+  <button id="btnServidor">Configurar como servidor</button>
+  <hr style="border:0;border-top:1px solid var(--surf);margin:20px 0">
+  <p><b>Quiero conectarme al servidor del laboratorio.</b><br>Esta computadora solo muestra el sistema; no analiza nada.</p>
+  <button id="btnCliente" class="sec">Conectarme a un servidor</button>
+</div>
+
+<form id="servidor" class="tarjeta" hidden autocomplete="off">
+  <h2 style="margin-top:0">Cuenta del administrador</h2>
+  <p class="sub">Es la cuenta con la que entras la primera vez. La contraseña es temporal: el sistema te pide cambiarla al entrar.</p>
+  <div class="fila">
+    <div><label for="ADMIN_ID">Boleta o núm. de empleado <small>(máx. 10)</small></label><input id="ADMIN_ID" type="text" maxlength="10" required></div>
+    <div><label for="ADMIN_CORREO">Correo <small>(es tu usuario)</small></label><input id="ADMIN_CORREO" type="email" required></div>
+  </div>
+  <div class="fila">
+    <div><label for="ADMIN_NOMBRE">Nombre</label><input id="ADMIN_NOMBRE" type="text" required></div>
+    <div><label for="ADMIN_APELLIDOS">Apellidos</label><input id="ADMIN_APELLIDOS" type="text" required></div>
+  </div>
+  <label for="ADMIN_PASSWORD">Contraseña temporal <small>(mínimo 8 caracteres)</small></label>
+  <input id="ADMIN_PASSWORD" type="password" minlength="8" required>
+
+  <details><summary>Correo de avisos (opcional)</summary>
+    <p class="sub">Sin esto, los avisos salen solo en la campanita de la página y nadie puede recuperar su contraseña por correo. Se puede llenar después.</p>
+    <div class="fila">
+      <div><label for="SMTP_HOST">Servidor</label><input id="SMTP_HOST" type="text" placeholder="smtp.gmail.com"></div>
+      <div><label for="SMTP_PORT">Puerto</label><input id="SMTP_PORT" type="number" value="587"></div>
+    </div>
+    <div class="fila">
+      <div><label for="SMTP_USER">Usuario</label><input id="SMTP_USER" type="text"></div>
+      <div><label for="SMTP_PASSWORD">Contraseña</label><input id="SMTP_PASSWORD" type="password"></div>
+    </div>
+    <label for="SMTP_FROM">Remitente</label><input id="SMTP_FROM" type="email">
+    <label><input id="SMTP_AUTH" type="checkbox"> El servidor pide usuario y contraseña</label>
+    <label><input id="SMTP_STARTTLS" type="checkbox"> El servidor usa cifrado STARTTLS (lo normal en el puerto 587)</label>
+  </details>
+  <div id="errorServidor" class="error" role="alert"></div>
+  <div class="acciones"><button type="submit" id="guardar">Guardar y comenzar</button><button type="button" class="sec" id="atras1">Atrás</button></div>
+</form>
+
+<form id="cliente" class="tarjeta" hidden autocomplete="off">
+  <h2 style="margin-top:0">Servidor del laboratorio</h2>
+  <p class="sub">Escribe la dirección que te dio quien administra el servidor, por ejemplo <b>http://PC-LAB:8088</b> o <b>http://192.168.1.50:8088</b>.</p>
+  <label for="url">Dirección</label><input id="url" type="text" placeholder="http://PC-LAB:8088" required>
+  <div id="errorCliente" class="error" role="alert"></div>
+  <div class="acciones"><button type="submit">Conectar</button><button type="button" class="sec" id="atras2">Atrás</button></div>
+</form>
+</main>
+<script src="setup.js"></script>
+</body></html>

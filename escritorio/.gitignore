@@ -1,0 +1,6 @@
+salida/
+descargas/
+app/node_modules/
+prueba_*
+*.log
+*.err

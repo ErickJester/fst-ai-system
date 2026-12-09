@@ -1,0 +1,18 @@
+{
+  "name": "fst-escritorio",
+  "productName": "Sistema FST",
+  "version": "1.22.0",
+  "description": "Sistema FST: aplicación de escritorio para Windows, sin Docker",
+  "main": "main.js",
+  "private": true,
+  "author": "Sistema FST",
+  "license": "UNLICENSED",
+  "scripts": {
+    "start": "electron .",
+    "headless": "node headless.js"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.7.0"
+  }
+}
