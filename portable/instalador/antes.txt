@@ -1,0 +1,10 @@
+﻿Sistema FST, versión portable
+
+Antes de instalar necesitas:
+
+- Windows 10 u 11 de 64 bits.
+- Docker Desktop instalado (es gratis: docker.com). Es un paso aparte: este instalador no lo incluye.
+- 16 GB de RAM en la computadora y, en Docker Desktop (Configuración, Recursos), al menos 8 GB asignados.
+- Espacio en disco: unos 5 GB para las imágenes ya cargadas en Docker, más lo que ocupen los videos y los reportes que se vayan guardando.
+
+Este instalador copia el sistema a una carpeta (por omisión C:\FST), con las imágenes de Docker ya construidas, y crea los accesos directos para iniciarlo y detenerlo. No necesita internet. No arranca el sistema por sí solo.

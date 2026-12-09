@@ -1,0 +1,12 @@
+﻿Instalación terminada. Para empezar:
+
+1. Abre Docker Desktop y espera a que diga que está corriendo.
+
+2. Dale doble clic a «Iniciar Sistema FST» (menú Inicio o escritorio). La primera vez crea el archivo de configuración (.env) y se detiene para que lo llenes.
+
+3. Abre ese archivo .env con el Bloc de notas (está en la carpeta portable, dentro de la carpeta donde instalaste; por omisión C:\FST\portable\.env) y llena la cuenta del administrador: ADMIN_ID, ADMIN_NOMBRE, ADMIN_APELLIDOS, ADMIN_CORREO y ADMIN_PASSWORD. No toques JWT_SECRET ni POSTGRES_PASSWORD: el sistema las llena solo.
+
+4. Vuelve a darle doble clic a «Iniciar Sistema FST». Carga las imágenes (unos minutos la primera vez) y abre el navegador. No cierres la ventana negra mientras trabaja.
+
+Para apagarlo: «Detener Sistema FST». No borra nada.
+Para entrar desde otras computadoras de la red y para el correo, mira la guía de instalación (LEEME).
