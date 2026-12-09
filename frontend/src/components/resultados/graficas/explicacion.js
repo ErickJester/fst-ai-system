@@ -1,5 +1,5 @@
-// Los textos «en palabras» de la gráfica de grupos (G1): el tiempo en minutos y segundos, en porcentaje, y una frase que
-// cuenta lo que se ve sin pretender ser una prueba estadística. Funciones puras, sin React, para probarlas aparte.
+// Los textos de la gráfica de grupos (G1): el tiempo en minutos y segundos y en porcentaje. Funciones puras, sin React,
+// para probarlas aparte.
 import { ESCALA_SEGUNDOS, numero } from './estilos'
 
 export const UNIDADES = [
@@ -50,60 +50,4 @@ export function marcasDelEje(escala, unidad, base = ESCALA_SEGUNDOS) {
     const segundos = (escala / 5) * k
     return { segundos, texto: unidad === 'min' ? reloj(segundos) : unidad === 'pct' ? `${entero((segundos / base) * 100)} %` : entero(segundos) }
   })
-}
-
-const VERBOS = {
-  inmovilidad: 'inmóvil',
-  'nado activo': 'nadando',
-  escalamiento: 'escalando',
-}
-
-// Los grupos con media de esa conducta, listos para contarse: { etiqueta, media, de, base }.
-function comparables(grupos, clave) {
-  return grupos
-    .filter((g) => !g.nivelMixto && g.porConducta && g.n > 0 && g.porConducta[clave]?.media != null)
-    .map((g) => ({ etiqueta: g.etiqueta, media: g.porConducta[clave].media, de: g.porConducta[clave].de, base: g.duracionMediaS || ESCALA_SEGUNDOS }))
-}
-
-// La frase de arriba de la gráfica. Solo cuenta lo que se ve: los promedios, su diferencia, cuánto varían los especímenes de cada grupo
-// y si las líneas de ± desviación estándar se tocan. Sin conducta única (o con menos de dos grupos con datos) no hay frase de comparación.
-// Devuelve una lista de oraciones (cada una, un renglón) o [] si no hay nada que decir.
-export function fraseDeComparacion(grupos, clave) {
-  const verbo = VERBOS[clave]
-  if (!verbo) return []
-  const gs = comparables(grupos, clave)
-  if (!gs.length) return []
-
-  const frases = []
-  const cuentas = gs.map((g, i) => {
-    const pct = `${entero((g.media / g.base) * 100)} % del tiempo`
-    return i === 0
-      ? `en ${g.etiqueta}, cada espécimen pasó ${tiempoEnPalabras(g.media)} ${verbo} (${pct})`
-      : `en ${g.etiqueta}, ${tiempoEnPalabras(g.media)} (${pct})`
-  })
-  frases.push(`En promedio, ${cuentas.join('; ')}.`)
-
-  if (gs.length < 2) return frases
-
-  if (gs.length === 2) {
-    const [a, b] = gs
-    const dif = Math.abs(b.media - a.media)
-    const mayor = b.media > a.media ? b : a
-    frases.push(dif < 0.5
-      ? 'Los dos promedios son prácticamente iguales.'
-      : `La diferencia entre los dos promedios es de ${tiempoEnPalabras(dif)}; el promedio de ${mayor.etiqueta} es el más alto.`)
-    if (a.de != null && b.de != null) {
-      const seTocan = a.media - a.de <= b.media + b.de && b.media - b.de <= a.media + a.de
-      frases.push(`Los especímenes de un mismo grupo no son iguales entre sí: varían ${tiempoEnPalabras(a.de)} en ${a.etiqueta} y ${tiempoEnPalabras(b.de)} en ${b.etiqueta}. ${seTocan
-        ? 'Las líneas de ± desviación estándar se traslapan: con estos datos los grupos se ven parecidos.'
-        : 'Las líneas de ± desviación estándar no se tocan: con estos datos los grupos se ven separados.'}`)
-    } else {
-      frases.push('Con un solo espécimen no hay variación que comparar.')
-    }
-  } else {
-    frases.push('Compara las líneas de ± desviación estándar: si las de dos grupos no se tocan, esos grupos se ven separados.')
-  }
-
-  frases.push('Esto describe lo medido; no es una prueba estadística.')
-  return frases
 }
